@@ -3,10 +3,12 @@ import 'package:dio/dio.dart';
 /// Switches to the next server when the current one is down or suspended.
 /// Every app launch starts from the first server in the list.
 class ServerFailover extends Interceptor {
+  // Must match the dashboard's SERVERS list. Only add a server here if it uses
+  // the SAME database as the first one, otherwise the app shows different data.
   static const servers = <String>[
-    'https://soalix-backend.onrender.com',
-    'https://mozaik-backend-e981d.containers.snapdeploy.app',
+    'https://three815-backend-iv.onrender.com',
   ];
+
   static int _active = 0;
   static const _down = {502, 503, 504};
 
