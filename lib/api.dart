@@ -24,7 +24,7 @@ class Api {
   static const String claimQuest = '$baseUrl/users/me/quests/claim';
   static const String activityFeed = '$baseUrl/users/me/activity-feed';
   static String viewProfile(int id) => '$baseUrl/users/$id/profile';
-  static const String baseUrl = 'https://soalix-backend.onrender.com';
+  static const String baseUrl = 'https://three815-backend-iv.onrender.com';
   static const String imageUrl = '$baseUrl/public/';
   static const String login = '$baseUrl/auth/login';
   static const String register = '$baseUrl/auth/register';
