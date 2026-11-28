@@ -1025,6 +1025,31 @@ class ApiController {
     }
   }
 
+  /// Sends a student's note about a card; it lands in the dashboard's
+  /// "Card reports" page. Returns true when the server accepted it.
+  static Future<bool> sendCardReport(int cardId, String note) async {
+    try {
+      final response = await dio.post(
+        Api.cardReports,
+        data: {'card_id': cardId, 'note': note},
+        options: GetOptions.getOptions(),
+      );
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        return true;
+      }
+      final msg = response.data is Map ? response.data['message'] : null;
+      showSnackBarWidget(
+        message: msg is List ? msg.join('\n') : (msg?.toString() ?? ""),
+      );
+    } catch (e) {
+      if (ErrorHandler.handle(e).failure.code != -6) {
+        showSnackBarWidget(
+            message: ErrorHandler.handle(e).failure.message ?? "");
+      }
+    }
+    return false;
+  }
+
   static Future<bool> registerFcmToken(String? token) async {
     try {
       final response = await dio.put(
