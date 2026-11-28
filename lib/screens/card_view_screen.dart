@@ -14,6 +14,7 @@ import 'package:upgrade/entity/model_data.dart';
 import 'package:upgrade/widgets/app_image.dart';
 import 'package:upgrade/widgets/model_3d_viewer.dart';
 import 'package:upgrade/widgets/download_dialog.dart';
+import 'package:upgrade/widgets/report_card_sheet.dart';
 
 import 'document_screen.dart';
 
@@ -55,6 +56,21 @@ class CardViewScreen extends GetView<CardViewController> {
             backgroundColor: Colors.transparent,
             elevation: 0,
             scrolledUnderElevation: 0,
+            // Report button: the student writes a note about the card on screen
+            // and it is sent to the dashboard so the team can fix the card.
+            actions: [
+              IconButton(
+                tooltip: AppStrings.reportCard,
+                icon: Icon(Icons.flag_outlined, color: AppColor.textSecondary),
+                onPressed: () {
+                  if (controller.cards.isEmpty) return;
+                  final i = controller.pageViewIndex
+                      .clamp(0, controller.cards.length - 1)
+                      .toInt();
+                  showReportCardSheet(controller.cards[i].id);
+                },
+              ),
+            ],
             // Progress line: how far through the session you are.
             bottom: controller.isView
                 ? null
