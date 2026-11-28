@@ -54,4 +54,5 @@ class Api {
   static String userByUsername(String u) => '$baseUrl/users/by-username/$u';
   static String usernameAvailable(String u) => '$baseUrl/auth/username-available/$u';
   static const String fcmToken = '$baseUrl/users/me/fcm-token';
+  static const String cardReports = '$baseUrl/card-reports';
 }
