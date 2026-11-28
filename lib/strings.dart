@@ -166,4 +166,14 @@ class AppStrings {
   static String get monthOctober => _t("أكتوبر", "October");
   static String get monthNovember => _t("نوفمبر", "November");
   static String get monthDecember => _t("ديسمبر", "December");
+
+  // ===== Report a card =====
+  static String get reportCard => _t("الإبلاغ عن البطاقة", "Report this card");
+  static String get reportCardHint => _t(
+      "ما المشكلة في هذه البطاقة؟ اكتب ملاحظتك وسنراجعها.",
+      "What's wrong with this card? Write a note and we'll review it.");
+  static String get reportNoteLabel => _t("ملاحظتك", "Your note");
+  static String get reportSend => _t("إرسال", "Send");
+  static String get reportSent =>
+      _t("تم إرسال ملاحظتك، شكراً لك!", "Note sent, thank you!");
 }
